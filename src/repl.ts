@@ -8,12 +8,11 @@ export function cleanInput(input: string): string[] {
     .filter(Boolean);
 }
 
-export function startREPL(state: State) {
+export async function startREPL(state: State) {
   const rl = state.rl;
-
   rl.prompt();
 
-  rl.on("line", (line) => {
+  rl.on("line", async (line) => {
     const words = cleanInput(line);
 
     if (words.length === 0) {
@@ -31,7 +30,7 @@ export function startREPL(state: State) {
     }
 
     try {
-      command.callback(state);
+      await command.callback(state, ...words.slice(1));
     } catch (err) {
       console.log("Error:", err);
     }
@@ -39,4 +38,3 @@ export function startREPL(state: State) {
     rl.prompt();
   });
 }
-

@@ -1,9 +1,13 @@
-import { startREPL } from "./repl.js";
 import { initState } from "./state.js";
-function main() {
-  const state = initState();
+import { startREPL } from "./repl.js";
+import { loadPokedex } from "./storage.js";
+
+async function main() {
+  const state = await initState(); 
+
+  state.pokedex = loadPokedex();
+
   startREPL(state);
 }
 
 main();
-
